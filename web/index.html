@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealJOB: job search in plain English</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #5d6675; --line: #e3e6eb;
+    --accent: #2457d6; --accent-soft: #e8eefc; --good: #1d7a46; --good-soft: #e5f4ec;
+    --warn-soft: #fff4e0; --warn: #8a5a00; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+         padding: 14px 0; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 20px; letter-spacing: -0.3px; }
+  .brand span { color: var(--accent); }
+  .who { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+  input, textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line);
+                    border-radius: 8px; background: #fff; color: var(--text); }
+  input:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+           background: #fff; color: var(--text); padding: 8px 14px; }
+  button:hover { border-color: #c5cad3; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  .linkbtn { border: none; background: none; color: var(--accent); padding: 0; }
+  a.btnlink { display: inline-block; background: var(--accent); color: #fff; font-weight: 600;
+              border-radius: 8px; padding: 8px 14px; text-decoration: none; }
+  a.btnlink:hover { background: #1c47b3; }
+  .hero { padding: 26px 0 8px; }
+  .hero h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.4px; }
+  .hero p { margin: 0 0 16px; color: var(--muted); }
+  form.search { display: flex; gap: 8px; }
+  form.search input { flex: 1; font-size: 16px; padding: 12px 14px; }
+  .examples { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+  .examples button { padding: 4px 10px; border-radius: 999px; color: var(--muted); }
+  nav.tabs { display: flex; gap: 4px; margin: 22px 0 12px; border-bottom: 1px solid var(--line); }
+  nav.tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0;
+                    background: none; padding: 8px 12px; color: var(--muted); }
+  nav.tabs button.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+  .status { color: var(--muted); font-size: 14px; margin: 8px 0 12px; min-height: 20px; }
+  .chips { display: inline-flex; gap: 6px; flex-wrap: wrap; vertical-align: middle; }
+  .chip { background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+          padding: 1px 9px; font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 16px; margin-bottom: 12px; transition: opacity .2s; }
+  .card.dismissed { opacity: .45; }
+  .card h3 { margin: 0; font-size: 17px; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge { font-size: 12px; border-radius: 6px; padding: 2px 8px; background: #f0f2f5; color: var(--muted); }
+  .badge.remote { background: var(--good-soft); color: var(--good); }
+  .badge.salary { background: var(--good-soft); color: var(--good); font-weight: 600; }
+  .badge.unknown { background: var(--warn-soft); color: var(--warn); }
+  .snippet { color: #3a4250; font-size: 14px; margin: 0 0 12px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .actions .saved { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+  .actions .apply { margin-left: auto; }
+  .similar { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .similar ul { margin: 6px 0 0; padding-left: 18px; }
+  .similar li { margin: 3px 0; font-size: 14px; }
+  .empty { text-align: center; color: var(--muted); padding: 32px 12px; background: var(--card);
+           border: 1px dashed var(--line); border-radius: var(--radius); }
+  footer { margin: 40px 0 30px; padding-top: 20px; border-top: 1px solid var(--line);
+           color: var(--muted); font-size: 14px; }
+  footer form { display: flex; gap: 8px; margin-top: 8px; }
+  footer input { flex: 1; }
+  .modal { position: fixed; inset: 0; background: rgba(20, 24, 33, .45); display: flex;
+           align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .modal[hidden] { display: none; }
+  .modal .box { background: #fff; border-radius: 12px; padding: 22px; max-width: 380px; width: 100%; }
+  .modal h2 { margin: 0 0 6px; font-size: 19px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .modal form { display: flex; gap: 8px; }
+  .modal input { flex: 1; }
+  @media (max-width: 560px) {
+    form.search { flex-direction: column; }
+    .actions .apply { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand">Real<span>JOB</span></div>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Describe the job you want</h1>
+    <p>Type it like you'd tell a friend. We read the location, remote, job type and salary for you.</p>
+    <form class="search" id="searchForm">
+      <input id="q" maxlength="300" autocomplete="off"
+             placeholder="e.g. remote python internship paying 20k+" aria-label="Search jobs">
+      <button class="primary" id="searchBtn" type="submit">Search</button>
+    </form>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button id="tabSearch" class="active" role="tab">Search results</button>
+    <button id="tabForYou" role="tab">For you</button>
+  </nav>
+
+  <div class="status" id="status"></div>
+  <div id="results"></div>
+
+  <footer>
+    <div>Something missing or broken? One line helps.</div>
+    <form id="siteFeedback">
+      <input id="fbText" maxlength="500" placeholder="Your feedback" aria-label="Feedback">
+      <button type="submit">Send</button>
+    </form>
+    <div id="fbStatus" style="margin-top:6px"></div>
+    <p>Jobs from Adzuna India, refreshed every 6 hours. Salaries are per month; many listings don't state one.</p>
+  </footer>
+</main>
+
+<div class="modal" id="nameModal" hidden>
+  <div class="box">
+    <h2>What should we call you?</h2>
+    <p>Just a name, no password. It keeps your saved jobs and your "For you" feed.</p>
+    <form id="nameForm">
+      <input id="nameInput" maxlength="50" placeholder="Your name" aria-label="Your name" required>
+      <button class="primary" type="submit">Start</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const EXAMPLES = [
+  "remote python internship 20k+",
+  "data analyst jobs in Bengaluru",
+  "machine learning internship",
+  "full time frontend developer in Pune",
+  "something with AI in Bangalore",
+];
+
+const $ = (id) => document.getElementById(id);
+let user = localStorage.getItem("realjob_user") || "";
+let tab = "search";
+let lastSearch = null;               // {query, filters, results}
+const actions = {};                  // job_id -> "save" | "dismiss" (this session)
+
+// ---------- helpers (everything from the API goes in as text, never as HTML) ----------
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) {
+    if (c == null) continue;
+    node.append(typeof c === "string" ? document.createTextNode(c) : c);
+  }
+  return node;
+}
+
+function safeUrl(u) {
+  try { const p = new URL(u); return ["http:", "https:"].includes(p.protocol) ? p.href : null; }
+  catch { return null; }
+}
+
+const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+
+function salaryText(j) {
+  if (j.salary_min == null && j.salary_max == null) return null;
+  if (j.salary_min === j.salary_max || j.salary_min == null) return inr(j.salary_max) + "/month";
+  return `${inr(j.salary_min)} – ${inr(j.salary_max)}/month`;
+}
+
+const JOB_TYPE = { internship: "Internship", full_time: "Full time", contract: "Contract" };
+
+function postedText(iso) {
+  if (!iso) return null;
+  const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
+  return days <= 0 ? "today" : days === 1 ? "1 day ago" : `${days} days ago`;
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    ...opts, headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+  });
+  let data = null;
+  try { data = await res.json(); } catch { /* empty body */ }
+  if (!res.ok) throw new Error((data && data.detail && String(data.detail)) || `Error ${res.status}`);
+  return data;
+}
+
+function setStatus(...parts) { $("status").replaceChildren(...parts); }
+
+// ---------- user ----------
+
+function renderWho() {
+  $("who").replaceChildren(
+    user ? "Hi, " : "",
+    user ? el("strong", {}, user) : "",
+    user ? " · " : "",
+    el("button", { class: "linkbtn", onclick: askName }, user ? "change" : "Set your name"),
+  );
+}
+
+function askName() {
+  $("nameInput").value = user;
+  $("nameModal").hidden = false;
+  $("nameInput").focus();
+}
+
+$("nameForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("nameInput").value.trim();
+  if (!name) return;
+  try {
+    await api("/users", { method: "POST", body: JSON.stringify({ name }) });
+    user = name;
+    localStorage.setItem("realjob_user", name);
+    $("nameModal").hidden = true;
+    renderWho();
+    if (tab === "foryou") loadForYou();
+  } catch (err) { alert(err.message); }
+});
+
+// ---------- cards ----------
+
+function jobCard(j) {
+  const url = safeUrl(j.url);
+  const salary = salaryText(j);
+  const card = el("article", { class: "card" + (actions[j.id] === "dismiss" ? " dismissed" : "") });
+
+  const badges = el("div", { class: "badges" },
+    j.is_remote ? el("span", { class: "badge remote" }, "Remote") : null,
+    j.job_type ? el("span", { class: "badge" }, JOB_TYPE[j.job_type] || j.job_type) : null,
+    salary ? el("span", { class: "badge salary" }, salary)
+           : el("span", { class: "badge unknown", title: "The listing doesn't state a salary" }, "Salary not listed"),
+  );
+
+  const meta = [j.company, j.location, postedText(j.posted_at)].filter(Boolean).join(" · ");
+  const saveBtn = el("button", { class: actions[j.id] === "save" ? "saved" : "" },
+                     actions[j.id] === "save" ? "Saved" : "Save");
+  const dismissBtn = el("button", {}, "Not for me");
+  const similarBtn = el("button", {}, "Similar jobs");
+  const similarBox = el("div");
+
+  saveBtn.addEventListener("click", () => act(j.id, "save", card, saveBtn));
+  dismissBtn.addEventListener("click", () => act(j.id, "dismiss", card, saveBtn));
+  similarBtn.addEventListener("click", () => showSimilar(j.id, similarBox, similarBtn));
+
+  card.append(
+    el("h3", {}, url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, j.title) : j.title),
+    el("div", { class: "meta" }, meta),
+    badges,
+    j.snippet ? el("p", { class: "snippet" }, j.snippet.trim() + "…") : null,
+    el("div", { class: "actions" }, saveBtn, dismissBtn, similarBtn,
+       url ? el("a", { class: "apply btnlink", href: url, target: "_blank", rel: "noopener noreferrer" },
+                "View & apply") : null),
+    similarBox,
+  );
+  return card;
+}
+
+async function act(jobId, action, card, saveBtn) {
+  if (!user) { askName(); return; }
+  try {
+    await api("/feedback", { method: "POST", body: JSON.stringify({ user, job_id: jobId, action }) });
+    actions[jobId] = action;
+    card.classList.toggle("dismissed", action === "dismiss");
+    saveBtn.textContent = action === "save" ? "Saved" : "Save";
+    saveBtn.classList.toggle("saved", action === "save");
+  } catch (err) { alert(err.message); }
+}
+
+async function showSimilar(jobId, box, btn) {
+  if (box.childElementCount) { box.replaceChildren(); btn.textContent = "Similar jobs"; return; }
+  btn.disabled = true;
+  try {
+    const data = await api(`/jobs/${jobId}/similar`);
+    const list = el("ul");
+    for (const s of data.results) {
+      const url = safeUrl(s.url);
+      const label = [s.title, s.company, s.location].filter(Boolean).join(" · ");
+      list.append(el("li", {}, url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, label) : label));
+    }
+    box.replaceChildren(el("div", { class: "similar" }, el("strong", {}, "Similar jobs"), list));
+    btn.textContent = "Hide similar";
+  } catch (err) { box.replaceChildren(el("div", { class: "similar" }, err.message)); }
+  finally { btn.disabled = false; }
+}
+
+function renderJobs(jobs, emptyMessage) {
+  const box = $("results");
+  if (!jobs.length) { box.replaceChildren(el("div", { class: "empty" }, emptyMessage)); return; }
+  box.replaceChildren(...jobs.map(jobCard));
+}
+
+// ---------- search ----------
+
+function filterChips(f) {
+  const chips = [];
+  if (f.location) chips.push(f.location);
+  if (f.remote === true) chips.push("remote");
+  if (f.remote === false) chips.push("on-site");
+  if (f.job_type) chips.push(JOB_TYPE[f.job_type] || f.job_type);
+  if (f.min_salary) chips.push(`${inr(f.min_salary)}+/month`);
+  chips.push(`“${f.semantic_query}”`);
+  return el("span", { class: "chips" }, ...chips.map((c) => el("span", { class: "chip" }, c)));
+}
+
+async function runSearch(q) {
+  q = q.trim();
+  if (!q) return;
+  switchTab("search", false);
+  $("searchBtn").disabled = true;
+  setStatus("Searching…");
+  try {
+    const data = await api("/search", { method: "POST", body: JSON.stringify({ user: user || null, q }) });
+    lastSearch = data;
+    showSearch();
+  } catch (err) {
+    setStatus(err.message);
+    $("results").replaceChildren();
+  } finally { $("searchBtn").disabled = false; }
+}
+
+function showSearch() {
+  if (!lastSearch) {
+    setStatus("");
+    renderJobs([], "Search for something above to see jobs here.");
+    return;
+  }
+  const { results, filters, parse_fallback } = lastSearch;
+  setStatus(`${results.length} jobs · understood as `, filterChips(filters),
+            parse_fallback ? " (filters unavailable, showing closest matches)" : "");
+  renderJobs(results, filters.min_salary
+    ? "No matches. Most listings don't state a salary, so a salary filter removes a lot of jobs: try without it."
+    : "No matches. Try fewer conditions or different words.");
+}
+
+$("searchForm").addEventListener("submit", (e) => { e.preventDefault(); runSearch($("q").value); });
+
+$("examples").append("Try: ", ...EXAMPLES.map((ex) =>
+  el("button", { type: "button", onclick: () => { $("q").value = ex; runSearch(ex); } }, ex)));
+
+// ---------- for you ----------
+
+const MODE_TEXT = {
+  personalized: (d) => `Based on ${d.saved} saved and ${d.dismissed} dismissed jobs.`,
+  cold_start_last_search: () => "Newest jobs matching your last search. Save a few jobs to personalise this.",
+  cold_start_newest: () => "Newest jobs. Search and save a few jobs to personalise this.",
+};
+
+async function loadForYou() {
+  if (!user) {
+    setStatus("");
+    $("results").replaceChildren(el("div", { class: "empty" },
+      "Set your name to get a personal feed. ",
+      el("button", { class: "linkbtn", onclick: askName }, "Set name")));
+    return;
+  }
+  setStatus("Loading your feed…");
+  try {
+    const data = await api(`/recommend/${encodeURIComponent(user)}`);
+    setStatus(MODE_TEXT[data.mode] ? MODE_TEXT[data.mode](data) : "");
+    renderJobs(data.results, "Nothing new right now. Check back after the next refresh.");
+  } catch (err) { setStatus(err.message); }
+}
+
+function switchTab(name, render = true) {
+  tab = name;
+  $("tabSearch").classList.toggle("active", name === "search");
+  $("tabForYou").classList.toggle("active", name === "foryou");
+  if (!render) return;
+  name === "search" ? showSearch() : loadForYou();
+}
+
+$("tabSearch").addEventListener("click", () => switchTab("search"));
+$("tabForYou").addEventListener("click", () => switchTab("foryou"));
+
+// ---------- site feedback ----------
+
+$("siteFeedback").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const message = $("fbText").value.trim();
+  if (!message) return;
+  try {
+    await api("/site-feedback", { method: "POST", body: JSON.stringify({ user: user || null, message }) });
+    $("fbText").value = "";
+    $("fbStatus").textContent = "Thanks! Got it.";
+  } catch (err) { $("fbStatus").textContent = err.message; }
+});
+
+// ---------- start ----------
+
+renderWho();
+showSearch();
+if (!user) askName();
+</script>
+</body>
+</html>

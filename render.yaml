@@ -1,0 +1,18 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+# Secrets are entered in the Render dashboard (sync: false), never stored here.
+services:
+  - type: web
+    name: realjob
+    runtime: docker
+    plan: free
+    region: singapore          # same region as the Neon database
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: PRELOAD_MODEL
+        value: "1"

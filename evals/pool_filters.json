@@ -1,0 +1,402 @@
+{
+ "1": {
+  "filters": {
+   "semantic_query": "python developer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "2": {
+  "filters": {
+   "semantic_query": "data scientist",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "3": {
+  "filters": {
+   "semantic_query": "backend engineer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "4": {
+  "filters": {
+   "semantic_query": "frontend react developer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "5": {
+  "filters": {
+   "semantic_query": "machine learning engineer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "6": {
+  "filters": {
+   "semantic_query": "devops engineer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "7": {
+  "filters": {
+   "semantic_query": "data analyst",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "8": {
+  "filters": {
+   "semantic_query": "full stack developer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "9": {
+  "filters": {
+   "semantic_query": "java developer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "10": {
+  "filters": {
+   "semantic_query": "data engineer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "11": {
+  "filters": {
+   "semantic_query": "software testing qa engineer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "12": {
+  "filters": {
+   "semantic_query": "cloud engineer AWS",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "13": {
+  "filters": {
+   "semantic_query": "data intern",
+   "location": null,
+   "remote": true,
+   "job_type": "internship",
+   "min_salary": 25000
+  },
+  "fallback": false
+ },
+ "14": {
+  "filters": {
+   "semantic_query": "backend",
+   "location": null,
+   "remote": true,
+   "job_type": "internship",
+   "min_salary": 30000
+  },
+  "fallback": false
+ },
+ "15": {
+  "filters": {
+   "semantic_query": "python developer",
+   "location": "Bengaluru",
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "16": {
+  "filters": {
+   "semantic_query": "data analyst",
+   "location": "Hyderabad",
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "17": {
+  "filters": {
+   "semantic_query": "frontend developer",
+   "location": "Pune",
+   "remote": null,
+   "job_type": "full_time",
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "18": {
+  "filters": {
+   "semantic_query": "software engineering",
+   "location": null,
+   "remote": null,
+   "job_type": "internship",
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "19": {
+  "filters": {
+   "semantic_query": "python",
+   "location": null,
+   "remote": true,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "20": {
+  "filters": {
+   "semantic_query": "machine learning",
+   "location": "Bangalore",
+   "remote": null,
+   "job_type": "internship",
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "21": {
+  "filters": {
+   "semantic_query": "data scientist",
+   "location": "Chennai",
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "22": {
+  "filters": {
+   "semantic_query": "devops engineer",
+   "location": "Gurgaon",
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "23": {
+  "filters": {
+   "semantic_query": "backend developer",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": 100000
+  },
+  "fallback": false
+ },
+ "24": {
+  "filters": {
+   "semantic_query": "full stack developer",
+   "location": null,
+   "remote": true,
+   "job_type": "full_time",
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "25": {
+  "filters": {
+   "semantic_query": "data engineer",
+   "location": "Mumbai",
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "26": {
+  "filters": {
+   "semantic_query": "software jobs",
+   "location": "Hyderabad",
+   "remote": null,
+   "job_type": "internship",
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "27": {
+  "filters": {
+   "semantic_query": "software developer",
+   "location": null,
+   "remote": null,
+   "job_type": "contract",
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "28": {
+  "filters": {
+   "semantic_query": "software engineer",
+   "location": "Bangalore",
+   "remote": null,
+   "job_type": null,
+   "min_salary": 100000
+  },
+  "fallback": false
+ },
+ "29": {
+  "filters": {
+   "semantic_query": "AI",
+   "location": "Bangalore",
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "30": {
+  "filters": {
+   "semantic_query": "software jobs",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "31": {
+  "filters": {
+   "semantic_query": "data SQL",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "32": {
+  "filters": {
+   "semantic_query": "software jobs",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "33": {
+  "filters": {
+   "semantic_query": "analytics",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "34": {
+  "filters": {
+   "semantic_query": "neural networks",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "35": {
+  "filters": {
+   "semantic_query": "software jobs",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "36": {
+  "filters": {
+   "semantic_query": "building APIs and microservices",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "37": {
+  "filters": {
+   "semantic_query": "dashboard development",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "38": {
+  "filters": {
+   "semantic_query": "LLM generative AI",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "39": {
+  "filters": {
+   "semantic_query": "software jobs",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ },
+ "40": {
+  "filters": {
+   "semantic_query": "mobile app development",
+   "location": null,
+   "remote": null,
+   "job_type": null,
+   "min_salary": null
+  },
+  "fallback": false
+ }
+}

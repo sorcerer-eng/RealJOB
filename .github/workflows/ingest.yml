@@ -1,0 +1,47 @@
+name: Refresh jobs
+
+# Every 6 hours: light refresh (new jobs from the last 2 days).
+# Sundays: full refresh (last 30 days), which also keeps older live jobs from expiring.
+# Needs repo secrets: DATABASE_URL, ADZUNA_APP_ID, ADZUNA_KEY.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+    - cron: "30 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Full refresh (30 days, 5 pages)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_KEY: ${{ secrets.ADZUNA_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-small-en-v1.5
+      - run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - name: Ingest + embed
+        run: |
+          if [ "${{ github.event.schedule }}" = "30 3 * * 0" ] || [ "${{ inputs.full }}" = "true" ]; then
+            python -m app.ingest --pages 5 --max-days-old 30
+          else
+            python -m app.ingest --pages 2 --max-days-old 2
+          fi

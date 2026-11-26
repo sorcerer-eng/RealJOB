@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Labelling sheets contain Adzuna listing text: keep them local.
+# The committed evals/labels/judgements.csv has only query_id, job_id, label.
+evals/labels/pool_*.csv
+evals/labels/labels_*.csv
+
+# editor settings
+.vscode/
